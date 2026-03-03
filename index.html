@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sub Division of the AQHA</title>
+    
+    <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #000; font-family: sans-serif; overflow: hidden;
+        }
+
+        .video-container {
+            position: relative; width: 100%; height: 100vh;
+            display: flex; justify-content: center;
+        }
+
+        /* Top Banner Overlay */
+        .top-banner {
+            position: absolute; top: 0; left: 0; width: 100%; height: 40px;
+            background: #C19A6B; z-index: 200; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; color: #fff; text-align: center;
+        }
+        .banner-sub-text { font-size: 14px; line-height: 1.1; }
+        .aqha-font { 
+            font-family: "Clason", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; 
+            font-size: 23px; font-weight: 100; letter-spacing: 0.5px;
+        }
+        .red-q { color: #f00; }
+
+        #cover-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 56%;
+            z-index: 150; cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; transition: opacity 0.4s ease;
+        }
+        #top-trigger-btn {
+            display: inline-block; background: #ffffff; color: black; border: none;
+            padding: 10px 14px; margin-top: 80px; border-radius: 8px; font-size: 15px;
+            font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center;
+        }
+
+        /* Bottom Overlay */
+        .overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 38%;
+            background: rgba(255, 255, 255, 0.98); color: #000; 
+            padding: 10px 15px 15px 15px; 
+            box-sizing: border-box; font-size: 14px; z-index: 10;
+            border-top-left-radius: 12px; border-top-right-radius: 12px;
+            display: flex; flex-direction: column;
+            justify-content: flex-start;
+        }
+        .timer-red { color: #ff0000; font-weight: bold; }
+        
+        .info-text { line-height: 1.4; margin: 0; }
+
+        .bid-form { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            width: 100%; 
+            margin-top: 8px; 
+        }
+        
+        input { 
+            width: 65%; height: 41px; border-radius: 0; 
+            border: 3px solid #333; padding-left: 10px; 
+            font-size: 16px; background: #fff; box-sizing: border-box;
+        }
+        
+        input::placeholder { font-weight: bold; color: #666; }
+
+        button#bid-btn { 
+            width: 32%; height: 44px; background: #28a745; 
+            color: #fff; border: none; border-radius: 4px; 
+            font-weight: bold; font-size: 15px; cursor: pointer; 
+        }
+
+        /* Overlay Footer */
+        .overlay-footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            padding-bottom: 5px;
+            line-height: 1.4;
+        }
+        .overlay-footer a { color: #007bff; text-decoration: none; font-weight: bold; }
+
+        /* POPUP MODAL STYLING */
+        #modal-backdrop {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;
+        }
+        #popup-modal {
+            width: 99%; height: 95%; background: #fff; border-radius: 12px;
+            overflow: hidden; display: flex; flex-direction: column; position: relative;
+        }
+        /* Black and 20px bigger Close Button */
+        #close-modal { 
+            position: absolute; top: 5px; right: 15px; 
+            font-size: 44px; /* Increased from 24px */
+            font-weight: bold; cursor: pointer; 
+            z-index: 1001; color: #ff0000; 
+        }
+
+        .modal-content { padding: 0; display: flex; flex-direction: column; align-items: center; overflow-y: auto; width: 100%; }
+        .modal-image-container { width: 100%; height: 250px; overflow: hidden; background-color: #eee; flex-shrink: 0; }
+        .modal-image-container img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .modal-text { padding: 15px 20px 0px 20px; font-size: 15px; color: #333; text-align: left; line-height: 1.4; width: 100%; box-sizing: border-box; }
+        .modal-footer { width: 100%; padding: 10px 0 30px 0; display: flex; justify-content: center; background: white; }
+        .ebay-button { width: 85%; height: 44px; background: #007bff; color: #fff; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; }
+
+        .wistia_responsive_padding { padding:177.78% 0 0 0; position:relative; width: 100%; }
+        .wistia_responsive_wrapper { height:100%; left:0; position:absolute; top:0; width:100%; }
+/* Main text styling */
+.aqha-module {
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+    color: #000;
+}
+    </style>
+</head>
+<body>
+
+<div class="video-container">
+    <div class="top-banner">
+        <div class="banner-sub-text">A Sub Division of the <span class="aqha-font">A<span class="red-q">Q</span>HA</span></div>
+       
+
+ <div class="banner-sub-text">American Quarter Horse Association</div>
+    </div>
+
+    <div id="cover-container" onclick="startHorseVideo()">
+        <div id="top-trigger-btn">Tap here for<br>Horse description</div>
+    </div>
+
+    <div class="wistia_responsive_padding">
+        <div class="wistia_responsive_wrapper">
+            <div class="wistia_embed wistia_async_hrh2q7998t videoFoam=true" style="height:100%;width:100%">&nbsp;</div>
+        </div>
+    </div>
+
+    <div class="overlay">
+        <div class="info-text">
+            <strong>Watch horse video above for details.​197 miles</strong>
+
+<br>
+            Bidding Ends in: <span class="timer-red countdown-text">02h 15m 59s</span><br>
+            <strong>902</strong> people have bid. Leading bid: <strong>$3,100</strong><br><br>
+            You should bid slightly higher than <strong>$3,100</strong>. If no one outbids you in the next <span class="timer-red countdown-text">02h 15m 59s</span>, you win the horse. Enter your bid below:
+        </div>
+        
+        <form class="bid-form" onsubmit="openModal(); return false;">
+            <input type="number" placeholder="Enter bid amount">
+            <button id="bid-btn" type="submit">Place Bid</button>
+        </form>
+
+        <div class="overlay-footer">
+            A Sub Division of the AQHA ©2026<br>
+            <a href="https://1439.3cx.cloud/callus/#coach">Customer Support</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-backdrop">
+    <div id="popup-modal">
+        <span id="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <div class="modal-image-container">
+                <img src="https://cdn.ehorses.media/image/xxl/american-quarter-horse-gelding-7years-15-3-hh-buckskin-westernhorses-fort-collins_2777c79e-fec9-4b91-ba0b-b2e9f20ed8a9.jpg" alt="Horse">
+            </div>
+            <div class="modal-text">
+                <strong>902</strong> people have bid. Bidding Ends: <span class="timer-red countdown-text">02h 15m 59s</span>
+                <br><br>
+                To ensure all bidders are serious, an initial payment of <strong>$470</strong> is required to enter the auction. 
+                <br><br>
+                If you lose, you'll receive a full $470 refund in <span class="timer-red countdown-text">02h 15m 59s</span>.
+                <br><br>
+                If you win, you'll be prompted for a delivery address. An AQHA agent will then accompany your horse to your location to finalize payment and ownership paperwork. Good luck with your bid!
+            </div>
+            <div class="modal-footer">
+                <button class="ebay-button" onclick="window.location.href='https://square.link/u/HIvgDMfx'">Pay $470 to finalize your bid</button>
+
+</div>
+<br>
+
+<span class="banner-sub-text"> ©2026 | A sub division the <span class="aqha-font">A<span class="red-q">Q</span>HA</span></span>
+
+<span class="overlay-footer">
+             
+            <a href="https://1439.3cx.cloud/callus/#coach">Customer Support</a>
+        </span></span>
+
+
+
+
+         </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window._wq = window._wq || [];
+    let horseApi = null;
+    let interacted = false;
+
+    _wq.push({ id: "hrh2q7998t", onReady: function(video) { horseApi = video; }});
+
+    function startHorseVideo() {
+        if (interacted) return;
+        interacted = true;
+        document.getElementById('top-trigger-btn').innerHTML = 'Please wait...';
+        if (horseApi) horseApi.play();
+        setTimeout(() => { document.getElementById('cover-container').style.display = 'none'; }, 2000);
+    }
+
+    function openModal() { document.getElementById('modal-backdrop').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal-backdrop').style.display = 'none'; }
+
+    let secondsTotal = 8159; 
+    function updateTimer() {
+        if (secondsTotal <= 0) return;
+        let h = Math.floor(secondsTotal / 3600);
+        let m = Math.floor((secondsTotal % 3600) / 60);
+        let s = secondsTotal % 60;
+        let timeString = `${h.toString().padStart(2, '0')}h ${m.toString().padStart(2, '0')}m ${s.toString().padStart(2, '0')}s`;
+        document.querySelectorAll('.countdown-text').forEach(el => el.innerText = timeString);
+        secondsTotal--;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+</body>
+</html>
 
